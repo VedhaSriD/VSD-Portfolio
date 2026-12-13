@@ -1,31 +1,65 @@
-import { Octokit } from '@octokit/rest';
 import { getEnv } from '@/lib/env';
 
-let _octokit: Octokit | null = null;
+const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
 
-export function getOctokit(): Octokit {
-  if (!_octokit) {
-    _octokit = new Octokit({
-      auth:      getEnv().GITHUB_TOKEN,
-      userAgent: 'vsd-portfolio/2.0',
-      request:   { timeout: 30000 },
-    });
-  }
-  return _octokit;
+interface CacheEntry<T> {
+  data: T;
+  expiresAt: number;
 }
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const globalForCache = globalThis as unknown as {
+  __ghCache?: Map<string, CacheEntry<unknown>>;
+  __ghInflight?: Map<string, Promise<unknown>>;
+};
 
-export async function withRetry<T>(fn: () => Promise<T>, label: string, attempts = 3): Promise<T> {
-  let last: unknown;
-  for (let i = 1; i <= attempts; i++) {
-    try { return await fn(); }
-    catch (err: unknown) {
-      last = err;
-      const status = (err as { status?: number })?.status;
-      if (status === 404 || status === 401) throw err;
-      if (i < attempts) { await sleep(i * 2000); }
-    }
+const cache = (globalForCache.__ghCache ??= new Map());
+const inflight = (globalForCache.__ghInflight ??= new Map());
+
+export function invalidateGitHubCache(): void {
+  cache.clear();
+  inflight.clear();
+}
+
+export async function getCachedOrFetch<T>(
+  key: string,
+  fetcher: () => Promise<T>,
+  ttlMs = CACHE_TTL_MS,
+): Promise<T> {
+  const now = Date.now();
+  const hit = cache.get(key) as CacheEntry<T> | undefined;
+  if (hit && hit.expiresAt > now) {
+    return hit.data;
   }
-  throw last;
+
+  const existing = inflight.get(key) as Promise<T> | undefined;
+  if (existing) {
+    return existing;
+  }
+
+  const promise = fetcher()
+    .then((data) => {
+      cache.set(key, { data, expiresAt: Date.now() + ttlMs });
+      return data;
+    })
+    .finally(() => {
+      inflight.delete(key);
+    });
+
+  inflight.set(key, promise);
+  return promise;
+}
+
+export async function ghFetch(path: string, timeoutMs = 30000): Promise<Response> {
+  const { GITHUB_TOKEN } = getEnv();
+  const res = await fetch(`https://api.github.com${path}`, {
+    headers: {
+      Authorization: `Bearer ${GITHUB_TOKEN}`,
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'vsd-portfolio/2.0',
+      'X-GitHub-Api-Version': '2022-11-28',
+    },
+    signal: AbortSignal.timeout(timeoutMs),
+    next: { revalidate: 300, tags: ['github'] },
+  });
+  return res;
 }

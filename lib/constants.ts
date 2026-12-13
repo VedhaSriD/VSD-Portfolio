@@ -9,19 +9,38 @@ export const PERSONAL_CONSTANTS = {
   title:      'Full Stack Developer | Computer Science Engineering Student',
   location:   'Hyderabad, India',
   email:      'dhangarvedha@gmail.com',
-  phone:      '+91 7702158893',
+  phone:      '+91 77021 58893',
   github:     'https://github.com/VedhaSriD',
   githubUser: 'VedhaSriD',
-  linkedin:   'https://linkedin.com/in/vedha-sri-dumpati',
-  bio:        'Passionate Computer Science & Engineering student at Woxsen University, specialising in building high-performance, intelligent web architectures and data-driven systems.',
+  linkedin:   'https://www.linkedin.com/in/vedha-sri-dumpati-39377133a/',
+  bio:        'Computer Science Engineering student at Woxsen University building full-stack applications, zero-knowledge security tools, and data-driven systems.',
   philosophy: 'The best systems are invisible — users only experience the outcome. Every layer must earn its place: no dead code, no leaky abstractions, no performance debt left unpaid.',
-  roles:      ['Full Stack Developer','Systems Engineer','ML Practitioner','CSE Student @ Woxsen','Open Source Builder'],
+  roles:      ['Full Stack Developer','Zero-Knowledge Security','ML Practitioner','CSE Student @ Woxsen'],
   education: {
     degree:  'B.Tech — Computer Science & Engineering',
     college: 'Woxsen University, Hyderabad',
-    cgpa:    '8.27',
+    cgpa:    '8.31 / 10',
     year:    '2024 – 2028',
   },
+  secondaryEducation: {
+    degree:  'Class XII (MPC)',
+    college: 'Narayana Junior College, Hyderabad',
+    score:   '927 / 1000',
+    year:    '2021 – 2023',
+  },
+  experience: {
+    role:    'Python Intern',
+    company: 'Pursuit Future Technologies, Hyderabad',
+    period:  'May 2026 – Aug 2026',
+    certId:  'PFC1435',
+    award:   'Performance of Excellence Award',
+    summary: 'Completed a 4-month intensive Python internship focused on practical development, problem-solving, and software engineering fundamentals.',
+  },
+  achievements: [
+    'National-Level Hackathon Participant — Tensor V2.0, UDHGAM 2.0, Woxsen University (2026)',
+    'Top 3 Peer Learning Recognition — Recognised among the top three peer learners for academic collaboration',
+    'Class Representative — Woxsen University (2 consecutive years)',
+  ],
 } as const;
 
 export const DOMAIN_COLORS: Record<ProjectDomain, string> = {

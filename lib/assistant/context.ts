@@ -15,24 +15,33 @@ GitHub: ${p.github} | LinkedIn: ${p.linkedin}
 Location: ${p.location}
 
 EDUCATION:
-${p.education.degree} — ${p.education.college}
-Year: ${p.education.year} | CGPA: ${p.education.cgpa}
+${p.education.degree} — ${p.education.college} (${p.education.year}, CGPA: ${p.education.cgpa})
+${p.secondaryEducation.degree} — ${p.secondaryEducation.college} (${p.secondaryEducation.year}, Score: ${p.secondaryEducation.score})
+
+EXPERIENCE:
+${p.experience.role} — ${p.experience.company} (${p.experience.period}, Cert ID: ${p.experience.certId}, ${p.experience.award})
 
 PROJECTS (${projects.length} total):
 ${projectList}
 
 SKILLS:
-Languages: JavaScript, TypeScript, Python, HTML5, CSS3
-Frameworks: React, Next.js, FastAPI, Tailwind CSS
-ML/Data: XGBoost, Pandas, Scikit-learn
-Systems: LSM Storage Engine, OS Concepts, PostgreSQL, SQLite
-Tools: Git, VS Code, Vercel, JWT
+Languages: Python, Java, SQL, JavaScript, TypeScript, HTML, CSS
+Backend & Frameworks: FastAPI, React.js, Next.js, REST APIs, JWT Authentication, SQLAlchemy, PostgreSQL, SQLite
+Security & Crypto: AES-256-GCM, X25519 key wrapping, Zero-knowledge architecture, Secret detection
+Data & ML: Pandas, NumPy, Scikit-learn, XGBoost, Random Forest, K-Means
+Core CS: DSA, OOP, DBMS, Operating Systems, Computer Networks, Concurrency
+Tools: Git, GitHub, Vite, Tailwind CSS, Vercel, Railway, PyPI, pytest
 
 CERTIFICATES:
+- Data Fundamentals — IBM SkillsBuild (Dec 2026)
+- Python Internship Completion & Performance of Excellence — Pursuit Future Technologies (2026, Cert ID: PFC1435)
 - Technology Job Simulation — Deloitte, Forage (May 2026)
 - Partnering with AI in the Workplace — Datacom, Forage (May 2026)
-- Data Structures Using Python, OOP, Java, Arduino, Interfacing Arduino, Quantum Computing, Nanotechnology — Coursera
+- Coursera: Data Structures Using Python, OOP, Java, Arduino, Interfacing Arduino, Quantum Computing, Nanotechnology and Nanosensors
 
-AVAILABILITY: Open to internships and project collaborations from 2025.
+ACHIEVEMENTS:
+- National-level hackathon participant (Tensor V2.0, UDHGAM 2.0, 2026)
+- Top 3 Peer Learning Recognition
+- Class Representative — Woxsen University (2 consecutive years)
 `.slice(0, 2500);
 }

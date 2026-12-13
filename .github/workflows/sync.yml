@@ -1,0 +1,24 @@
+name: Scheduled Portfolio Sync
+
+on:
+  schedule:
+    # Run every 6 hours
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger portfolio cache revalidation
+        env:
+          PORTFOLIO_URL: ${{ secrets.PORTFOLIO_URL }}
+          SYNC_SECRET: ${{ secrets.SYNC_SECRET }}
+        run: |
+          if [ -z "$PORTFOLIO_URL" ] || [ -z "$SYNC_SECRET" ]; then
+            echo "PORTFOLIO_URL or SYNC_SECRET secret is not set"
+            exit 1
+          fi
+          curl --fail --show-error --silent -X POST \
+            -H "Authorization: Bearer $SYNC_SECRET" \
+            "$PORTFOLIO_URL/api/sync"

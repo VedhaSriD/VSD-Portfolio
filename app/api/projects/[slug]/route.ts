@@ -7,10 +7,10 @@ import { getEnv } from '@/lib/env';
 
 export const revalidate = 300;
 
-export async function GET(_req: NextRequest, { params }: { params: { slug: string } }) {
+export async function GET(_req: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
   try {
     const { GITHUB_USERNAME } = getEnv();
-    const { slug } = params;
+    const { slug } = await params;
 
     const repos = await fetchAllRepos(GITHUB_USERNAME);
     const repo  = repos.find((r) => toSlug(r.name) === slug);

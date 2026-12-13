@@ -11,6 +11,7 @@ export interface Env {
   SYNC_SECRET:               string;
   GEMINI_API_KEY?:           string;
   OPENROUTER_API_KEY?:       string;
+  RESEND_API_KEY?:           string;
   SUPABASE_URL?:             string;
   SUPABASE_ANON_KEY?:        string;
   SUPABASE_SERVICE_ROLE_KEY?:string;
@@ -27,6 +28,7 @@ export function getEnv(): Env {
     SYNC_SECRET:                req('SYNC_SECRET'),
     GEMINI_API_KEY:             opt('GEMINI_API_KEY'),
     OPENROUTER_API_KEY:         opt('OPENROUTER_API_KEY'),
+    RESEND_API_KEY:             opt('RESEND_API_KEY'),
     SUPABASE_URL:               opt('SUPABASE_URL'),
     SUPABASE_ANON_KEY:          opt('SUPABASE_ANON_KEY'),
     SUPABASE_SERVICE_ROLE_KEY:  opt('SUPABASE_SERVICE_ROLE_KEY'),

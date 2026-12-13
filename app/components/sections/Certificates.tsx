@@ -32,13 +32,12 @@ export default function Certificates() {
             <motion.div
               key={cert.id}
               variants={fadeInUp}
-              className="group flex items-center gap-3.5 p-4 rounded-xl transition-all duration-250"
+              className="group flex items-center gap-3.5 p-4 rounded-xl transition-all duration-250 bg-white"
               style={{
-                background:    'rgba(15,15,26,0.88)',
-                border:        '1px solid rgba(240,240,240,0.07)',
-                backdropFilter: 'blur(8px)',
+                border:    '1px solid rgba(111,78,55,0.14)',
+                boxShadow: '0 2px 10px rgba(43,33,27,0.04)',
               }}
-              whileHover={{ x: 4, borderColor: `${cert.color}30` } as object}
+              whileHover={{ x: 4, borderColor: 'rgba(111,78,55,0.35)' }}
             >
               {/* Color accent bar */}
               <div className="w-1 rounded-full flex-shrink-0 self-stretch min-h-[36px]"
@@ -46,10 +45,10 @@ export default function Certificates() {
 
               <div className="flex-1 min-w-0">
                 <div className="text-[13px] font-semibold truncate"
-                  style={{ color: '#F0F0F0', fontFamily: 'Space Grotesk' }}>
+                  style={{ color: '#2B211B', fontFamily: 'Space Grotesk' }}>
                   {cert.title}
                 </div>
-                <div className="text-[11px] mt-0.5" style={{ color: '#6B7280', fontFamily: 'DM Sans' }}>
+                <div className="text-[11px] mt-0.5" style={{ color: '#6E6259', fontFamily: 'DM Sans' }}>
                   {cert.issuer} · {cert.platform} · {cert.date}
                 </div>
               </div>

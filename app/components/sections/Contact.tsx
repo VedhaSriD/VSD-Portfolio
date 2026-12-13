@@ -25,43 +25,76 @@ const INPUT_STYLE: React.CSSProperties = {
 function ContactForm() {
   const [loading,   setLoading]   = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg,  setErrorMsg]  = useState<string | null>(null);
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    setErrorMsg(null);
+    setSubmitted(false);
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name:    String(fd.get('name') ?? ''),
+          email:   String(fd.get('email') ?? ''),
+          subject: String(fd.get('subject') ?? ''),
+          message: String(fd.get('message') ?? ''),
+          website: String(fd.get('website') ?? ''),
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) {
+        setErrorMsg(data.error ?? 'Failed to send message. Please try again.');
+        return;
+      }
       setSubmitted(true);
-      setTimeout(() => { setSubmitted(false); (e.target as HTMLFormElement).reset(); }, 4000);
-    }, 1200);
+      form.reset();
+      setTimeout(() => setSubmitted(false), 5000);
+    } catch {
+      setErrorMsg('Network error while sending message. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <div className="grid grid-cols-2 gap-3.5 mb-3.5">
+      {/* Honeypot field for basic spam protection */}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-3.5">
         {(['Name', 'Email'] as const).map((f) => (
           <div key={f}>
-            <label className="block text-[12px] mb-1.5 font-medium" style={{ color: '#6B7280', fontFamily: 'DM Sans' }}
+            <label className="block text-[12px] mb-1.5 font-medium" style={{ color: '#6E6259', fontFamily: 'DM Sans' }}
               htmlFor={`cf-${f.toLowerCase()}`}>{f}</label>
-            <input id={`cf-${f.toLowerCase()}`} type={f === 'Email' ? 'email' : 'text'}
+            <input id={`cf-${f.toLowerCase()}`} name={f.toLowerCase()} type={f === 'Email' ? 'email' : 'text'}
               placeholder={`Your ${f.toLowerCase()}`} required style={INPUT_STYLE}
-              onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(0,0,0,0.3)'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(0,0,0,0.05)'; }}
+              onFocus={(e) => { e.currentTarget.style.borderColor = '#6F4E37'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(111,78,55,0.1)'; }}
               onBlur={(e)  => { e.currentTarget.style.borderColor = 'rgba(0,0,0,0.1)';  e.currentTarget.style.boxShadow = 'none'; }}
               autoComplete={f === 'Email' ? 'email' : 'name'} />
           </div>
         ))}
       </div>
       <div className="mb-3.5">
-        <label className="block text-[12px] mb-1.5 font-medium" style={{ color: '#6B7280', fontFamily: 'DM Sans' }}
+        <label className="block text-[12px] mb-1.5 font-medium" style={{ color: '#6E6259', fontFamily: 'DM Sans' }}
           htmlFor="cf-subject">Subject</label>
-        <input id="cf-subject" type="text" placeholder="What would you like to discuss?" style={INPUT_STYLE}
-          onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(0,0,0,0.3)'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(0,0,0,0.05)'; }}
+        <input id="cf-subject" name="subject" type="text" placeholder="What would you like to discuss?" style={INPUT_STYLE}
+          onFocus={(e) => { e.currentTarget.style.borderColor = '#6F4E37'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(111,78,55,0.1)'; }}
           onBlur={(e)  => { e.currentTarget.style.borderColor = 'rgba(0,0,0,0.1)';  e.currentTarget.style.boxShadow = 'none'; }} />
       </div>
+      {errorMsg && (
+        <p className="mb-3 text-[12px] font-medium" style={{ color: '#B91C1C' }} role="alert">
+          {errorMsg}
+        </p>
+      )}
       <div className="mb-5">
         <label className="block text-[12px] mb-1.5 font-medium" style={{ color: '#6B7280', fontFamily: 'DM Sans' }}
           htmlFor="cf-message">Message</label>
-        <textarea id="cf-message" rows={4} required placeholder="Describe your project, opportunity, or question..."
+        <textarea id="cf-message" name="message" rows={4} required placeholder="Describe your project, opportunity, or question..."
           style={{ ...INPUT_STYLE, resize: 'none' }}
           onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(0,0,0,0.3)'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(0,0,0,0.05)'; }}
           onBlur={(e)  => { e.currentTarget.style.borderColor = 'rgba(0,0,0,0.1)';  e.currentTarget.style.boxShadow = 'none'; }} />

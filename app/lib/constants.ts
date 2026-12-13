@@ -7,39 +7,54 @@ export const PERSONAL = {
   title:      'Full Stack Developer | Computer Science Engineering Student',
   location:   'Hyderabad, India',
   email:      'dhangarvedha@gmail.com',
-  phone:      '+91 7702158893',
+  phone:      '+91 77021 58893',
   github:     'https://github.com/VedhaSriD',
   githubUser: 'VedhaSriD',
-  linkedin:   'https://linkedin.com/in/vedha-sri-dumpati',
-  bio:        'Passionate Computer Science & Engineering student at Woxsen University, specialising in building high-performance, intelligent web architectures and data-driven systems. Dedicated to writing clean, type-safe code that models complex problems.',
+  linkedin:   'https://www.linkedin.com/in/vedha-sri-dumpati-39377133a/',
+  bio:        'Computer Science Engineering student at Woxsen University with hands-on experience building full-stack applications, zero-knowledge security tools, and data-driven systems.',
   philosophy: 'The best systems are invisible — users only experience the outcome. Every layer must earn its place: no dead code, no leaky abstractions, no performance debt left unpaid.',
   roles: [
     'Full Stack Developer',
-    'Systems Engineer',
+    'Zero-Knowledge Security',
     'ML Practitioner',
     'CSE Student @ Woxsen',
-    'Open Source Builder',
   ],
   education: {
     degree:  'B.Tech — Computer Science & Engineering',
     college: 'Woxsen University, Hyderabad',
-    cgpa:    '8.27',
+    cgpa:    '8.31 / 10',
     year:    '2024 – 2028',
   },
 } as const;
 
-// NAV_LINKS — About covers Certificates since they are merged in About section
 export const NAV_LINKS = [
-  { href: '#home',     label: 'Home'     },
-  { href: '#domains',  label: 'Domains'  },
-  { href: '#projects', label: 'Projects' },
-  { href: '#skills',   label: 'Skills'   },
-  { href: '#timeline', label: 'Journey'  },
-  { href: '#about',    label: 'About'    },
-  { href: '#contact',  label: 'Contact'  },
+  { href: '#home',         label: 'Home'         },
+  { href: '#domains',      label: 'Domains'      },
+  { href: '#projects',     label: 'Projects'     },
+  { href: '#skills',       label: 'Skills'       },
+  { href: '#timeline',     label: 'Journey'      },
+  { href: '#certificates', label: 'Certificates' },
+  { href: '#about',        label: 'About'        },
 ] as const;
 
 export const CERTIFICATES: Certificate[] = [
+  {
+    id:        'ibm-data-fundamentals',
+    title:     'Data Fundamentals',
+    issuer:    'IBM SkillsBuild',
+    platform:  'Credly',
+    date:      'Dec 2026',
+    color:     '#6F4E37',
+    verifyUrl: 'https://credly.com/badges/b10c3d07-dfe4-4f65-a3a7-226d37a95d2b',
+  },
+  {
+    id:       'pursuit-python-internship',
+    title:    'Python Internship & Performance of Excellence',
+    issuer:   'Pursuit Future Technologies',
+    platform: 'Cert ID: PFC1435',
+    date:     'Aug 2026',
+    color:    '#6F4E37',
+  },
   {
     id:       'deloitte-tech-sim',
     title:    'Technology Job Simulation',

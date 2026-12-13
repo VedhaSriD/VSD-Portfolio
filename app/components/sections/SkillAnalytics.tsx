@@ -44,7 +44,7 @@ function CustomTooltip({ active, payload }: { active?: boolean; payload?: { name
 export default function SkillAnalytics() {
   const [activeTab, setActiveTab] = useState(0);
   const ref    = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const inView = useInView(ref, { once: true });
   const { data, isLoading, error, refetch } = useSkillsAnalytics();
 
   const categories = data?.categories ?? [];

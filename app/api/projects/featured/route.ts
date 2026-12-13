@@ -13,7 +13,7 @@ export async function GET() {
     const repos = await fetchAllRepos(GITHUB_USERNAME);
 
     // Only process repos matching featured slugs + School Management (private)
-    const targetSlugs = new Set(FEATURED_SLUGS);
+    const targetSlugs = new Set<string>(FEATURED_SLUGS);
     const targetRepos = repos.filter((r) => targetSlugs.has(toSlug(r.name)));
 
     const projects = await Promise.all(

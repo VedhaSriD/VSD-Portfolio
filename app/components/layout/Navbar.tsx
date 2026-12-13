@@ -31,9 +31,9 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="fixed top-0 left-0 right-0 z-50 h-16 transition-all duration-300"
         style={{
-          background:    scrolled ? 'rgba(248,249,250,0.94)' : 'transparent',
-          backdropFilter: scrolled ? 'blur(20px)' : 'none',
-          borderBottom:  scrolled ? '1px solid rgba(0,0,0,0.07)' : 'none',
+          background:    scrolled ? 'rgba(5,9,11,0.85)' : 'rgba(5,9,11,0.45)',
+          backdropFilter: 'blur(16px)',
+          borderBottom:  scrolled ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(255,255,255,0.06)',
         }}
         aria-label="Main navigation"
       >
@@ -42,16 +42,15 @@ export default function Navbar() {
           <a href="#home" className="flex items-center gap-2.5" aria-label="Home">
             <div
               className="w-8 h-8 rounded-[9px] flex items-center justify-center relative flex-shrink-0"
-              style={{ background: '#111111', border: '1px solid rgba(0,0,0,0.15)' }}
+              style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(34,229,240,0.35)' }}
               aria-hidden
             >
-              <Terminal size={14} color="#FFFFFF" />
+              <Terminal size={14} color="#22E5F0" />
               <span className="absolute top-[3px] right-[3px] w-[6px] h-[6px] rounded-full pulse-dot"
-                style={{ background: '#10B981' }} aria-hidden />
+                style={{ background: '#22E5F0' }} aria-hidden />
             </div>
-            <span style={{ fontFamily: 'Space Grotesk', fontSize: 14, fontWeight: 700, color: '#0A0A0A' }}>
-              {PERSONAL.initials}
-              <span style={{ color: '#6B7280', fontWeight: 400 }}>.dev</span>
+            <span className="font-bold text-[15px] tracking-tight" style={{ color: '#F4FAFB', fontFamily: 'Space Grotesk' }}>
+              vedhasri<span style={{ color: '#22E5F0' }}>.dev</span>
             </span>
           </a>
 
@@ -64,9 +63,9 @@ export default function Navbar() {
                   key={href}
                   href={href}
                   className="relative px-3 py-1.5 text-[13px] rounded-lg transition-colors duration-200"
-                  style={{ color: isActive ? '#111111' : '#6B7280', fontFamily: 'DM Sans', fontWeight: isActive ? 600 : 400 }}
-                  onMouseEnter={(e) => { if (!isActive) (e.currentTarget as HTMLAnchorElement).style.color = '#111111'; }}
-                  onMouseLeave={(e) => { if (!isActive) (e.currentTarget as HTMLAnchorElement).style.color = '#6B7280'; }}
+                  style={{ color: isActive ? '#22E5F0' : '#93A8AD', fontFamily: 'DM Sans', fontWeight: isActive ? 600 : 400 }}
+                  onMouseEnter={(e) => { if (!isActive) (e.currentTarget as HTMLAnchorElement).style.color = '#F4FAFB'; }}
+                  onMouseLeave={(e) => { if (!isActive) (e.currentTarget as HTMLAnchorElement).style.color = '#93A8AD'; }}
                 >
                   {label}
                   {isActive && (

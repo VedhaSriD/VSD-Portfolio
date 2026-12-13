@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { getEnv } from '@/lib/env';
+import { invalidateGitHubCache } from '@/lib/github/client';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -15,12 +16,14 @@ export async function POST(req: NextRequest) {
   if (!authorized(req)) {
     return NextResponse.json({ error: 'Unauthorized', code: 'UNAUTHORIZED', timestamp: new Date().toISOString() }, { status: 401 });
   }
+  invalidateGitHubCache();
   // In Next.js ISR, revalidate the cached routes
   try {
-    const { revalidateTag } = await import('next/cache');
+    const { revalidateTag, revalidatePath } = await import('next/cache');
     revalidateTag('projects');
     revalidateTag('github');
-    return NextResponse.json({ success: true, message: 'Cache revalidated', timestamp: new Date().toISOString() });
+    revalidatePath('/');
+    return NextResponse.json({ success: true, message: 'Cache invalidated and routes revalidated', timestamp: new Date().toISOString() });
   } catch {
     return NextResponse.json({ success: true, message: 'Sync triggered — revalidation will occur on next request', timestamp: new Date().toISOString() });
   }

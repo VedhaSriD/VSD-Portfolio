@@ -20,7 +20,7 @@ function TimelineCard({ entry, isLeft, index }: { entry: TimelineEntry; isLeft: 
       transition={{ delay: index * 0.08, duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
       className="p-5 rounded-2xl bg-white transition-all duration-300"
       style={{ border: `1px solid ${cfg.color}22`, boxShadow: '0 2px 12px rgba(0,0,0,0.05)' }}
-      whileHover={{ y: -2, boxShadow: '0 6px 24px rgba(0,0,0,0.09)' } as object}
+      whileHover={{ y: -2, boxShadow: '0 6px 24px rgba(0,0,0,0.09)' }}
     >
       <p className="text-[11px] mb-2" style={{ color: cfg.color, fontFamily: 'JetBrains Mono' }}>{entry.date}</p>
       <h3 className="text-[14px] font-bold mb-1.5" style={{ color: '#0A0A0A', fontFamily: 'Space Grotesk' }}>{entry.title}</h3>
