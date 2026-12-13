@@ -73,9 +73,10 @@ export async function POST(req: NextRequest) {
     };
     return NextResponse.json(res);
   } catch (err: unknown) {
+    const reason = err instanceof Error ? err.message : 'Unknown error';
     const res: ApiResponse<AssistantResponse> = {
       data: {
-        reply: "I'm having trouble connecting right now. Please try again in a moment, or reach Vedha directly at dhangarvedha@gmail.com.",
+        reply: `I'm having trouble connecting right now (${reason}). Please try again in a moment, or reach Vedha directly at dhangarvedha@gmail.com.`,
         inScope: true, confidence: 0,
       },
       meta: { timestamp: new Date().toISOString(), cached: false, source: 'fallback' },
