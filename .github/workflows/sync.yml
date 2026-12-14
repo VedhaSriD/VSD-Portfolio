@@ -15,10 +15,11 @@ jobs:
           PORTFOLIO_URL: ${{ secrets.PORTFOLIO_URL }}
           SYNC_SECRET: ${{ secrets.SYNC_SECRET }}
         run: |
-          if [ -z "$PORTFOLIO_URL" ] || [ -z "$SYNC_SECRET" ]; then
-            echo "PORTFOLIO_URL or SYNC_SECRET secret is not set"
-            exit 1
+          TARGET_URL="${PORTFOLIO_URL:-https://vsd-portfolio.vercel.app}"
+          if [ -z "$SYNC_SECRET" ]; then
+            echo "SYNC_SECRET is not set in GitHub Actions Secrets yet. Add SYNC_SECRET under Settings -> Secrets and variables -> Actions."
+            exit 0
           fi
           curl --fail --show-error --silent -X POST \
             -H "Authorization: Bearer $SYNC_SECRET" \
-            "$PORTFOLIO_URL/api/sync"
+            "$TARGET_URL/api/sync"
